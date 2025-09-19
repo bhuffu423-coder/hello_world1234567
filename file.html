@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediScan AI - Clinical Decision Support System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .typing-effect { overflow: hidden; white-space: nowrap; animation: typing 3.5s steps(40, end); }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        .fade-in { animation: fadeIn 1s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+        .modal.active { display: flex; align-items: center; justify-content: center; }
+        .modal-content { background-color: white; padding: 2rem; border-radius: 1rem; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto; }
+        .close-modal { position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; cursor: pointer; color: #666; }
+        .close-modal:hover { color: #000; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-stethoscope text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">MediScan AI</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#features" class="text-gray-600 hover:text-indigo-600 transition">Features</a>
+                    <a href="#how-it-works" class="text-gray-600 hover:text-indigo-600 transition">How It Works</a>
+                    <a href="#demo" class="text-gray-600 hover:text-indigo-600 transition">Demo</a>
+                    <a href="#testimonials" class="text-gray-600 hover:text-indigo-600 transition">Testimonials</a>
+                    <a href="#contact" class="text-gray-600 hover:text-indigo-600 transition">Contact</a>
+                </div>
+                <button onclick="scrollToDemo()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6 fade-in">
+                        Smarter Clinical Decisions with AI
+                    </h1>
+                    <p class="text-xl mb-8 text-indigo-100 fade-in">
+                        Transform complex patient data into actionable insights at the point of care. 
+                        Your clinical copilot for evidence-based medicine.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button onclick="openDemoModal()" class="bg-white text-indigo-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                            Request Demo
+                        </button>
+                        <button onclick="openVideoModal()" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition">
+                            Watch Video
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-96 h-96 bg-white/20 rounded-2xl backdrop-blur-sm p-8 shadow-2xl">
+                            <div class="bg-white rounded-xl p-6 h-full">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user-md text-indigo-600"></i>
+                                    </div>
+                                    <div class="ml-3">
+                                        <h3 class="font-semibold text-gray-800">Dr. Sarah Johnson</h3>
+                                        <p class="text-sm text-gray-500">Cardiologist</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="bg-gray-50 p-3 rounded-lg">
+                                        <p class="text-sm text-gray-600">Patient Query:</p>
+                                        <p class="font-medium text-gray-800">"65M with chest pain and history of hypertension"</p>
+                                    </div>
+                                    <div class="bg-indigo-50 p-3 rounded-lg">
+                                        <p class="text-sm text-indigo-600">AI Analysis:</p>
+                                        <p class="font-medium text-gray-800">3 Evidence-based options ready...</p>
+                                    </div>
+                                    <div class="flex justify-center mt-4">
+                                        <div class="animate-pulse">
+                                            <i class="fas fa-brain text-4xl text-indigo-600"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-lightbulb text-white text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">The Challenge in Modern Healthcare</h2>
+                <div class="bg-gray-50 p-8 rounded-xl shadow-sm">
+                    <p class="text-lg text-gray-700 mb-6">
+                        Doctors today face a flood of patient data—electronic records, test results, past treatments—but most of it is too vast and scattered to be useful in the moment of care.
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-6 mt-8">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-exclamation-triangle text-red-500 text-2xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-2">Information Overload</h3>
+                            <p class="text-gray-600">Too much data to process effectively during patient consultations</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-clock text-yellow-500 text-2xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-2">Time Pressure</h3>
+                            <p class="text-gray-600">Limited time to analyze comprehensive patient histories</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-search text-blue-500 text-2xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-2">Missing Insights</h3>
+                            <p class="text-gray-600">Critical details often overlooked in complex medical records</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Powerful Features for Clinical Excellence
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Our AI-powered clinical agent transforms how healthcare providers access and utilize patient information
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-database text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Comprehensive Data Scanning</h3>
+                    <p class="text-gray-600 mb-4">
+                        Seamlessly integrates with FHIR and other EHR formats to analyze complete patient histories, 
+                        lab results, and treatment records in seconds.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            FHIR standard compatibility
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Multi-source data integration
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Real-time processing
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-filter text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Intelligent Data Filtering</h3>
+                    <p class="text-gray-600 mb-4">
+                        Extracts only the most relevant information based on the clinical context and specific patient 
+                        presentation, eliminating information overload.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Context-aware analysis
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Pattern recognition
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Risk stratification
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-book-medical text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Evidence-Based Recommendations</h3>
+                    <p class="text-gray-600 mb-4">
+                        Provides three clinically validated care options with supporting medical literature and 
+                        success rates for informed decision-making.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Peer-reviewed sources
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Success rate analytics
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Latest guidelines
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    How MediScan AI Works
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    From complex data to clear decisions in three simple steps
+                </p>
+            </div>
+            <div class="max-w-5xl mx-auto">
+                <div class="relative">
+                    <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-indigo-200"></div>
+                    <div class="space-y-12">
+                        <div class="flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <h3 class="text-2xl font-semibold text-gray-800 mb-2">1. Data Integration</h3>
+                                <p class="text-gray-600">
+                                    Our system connects to your existing EHR through FHIR APIs, securely accessing patient 
+                                    records without disrupting your workflow.
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center z-10">
+                                <i class="fas fa-plug text-white"></i>
+                            </div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center z-10">
+                                <i class="fas fa-brain text-white"></i>
+                            </div>
+                            <div class="w-1/2 pl-8">
+                                <h3 class="text-2xl font-semibold text-gray-800 mb-2">2. AI Analysis</h3>
+                                <p class="text-gray-600">
+                                    Advanced algorithms process the data, identify relevant patterns, and cross-reference 
+                                    with medical literature to generate insights.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <h3 class="text-2xl font-semibold text-gray-800 mb-2">3. Actionable Output</h3>
+                                <p class="text-gray-600">
+                                    Receive clear, evidence-based recommendations with citations that you can confidently 
+                                    act on at the point of care.
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center z-10">
+                                <i class="fas fa-clipboard-check text-white"></i>
+                            </div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    See MediScan AI in Action
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Experience how our clinical copilot transforms patient care
+                </p>
+            </div>
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="bg-gray-800 px-6 py-3 flex items-center">
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                    </div>
+                    <div class="ml-4 text-white text-sm">MediScan AI Clinical Interface</div>
+                </div>
+                <div class="p-6">
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Patient Query</label>
+                        <div class="flex space-x-4">
+                            <input type="text" id="patientQuery" 
+                                class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                                placeholder="e.g., 45F with diabetes presenting with fatigue and weight loss"
+                                value="65M with chest pain and history of hypertension">
+                            <button onclick="runDemo()" 
+                                class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition">
+                                Analyze
+                            </button>
+                        </div>
+                    </div>
+                    <div id="demoResults" class="hidden">
+                        <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                            <h3 class="font-semibold text-gray-800 mb-2">Relevant Patient Data Extracted:</h3>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <span class="font-medium">Age:</span> 65 years
+                                </div>
+                                <div>
+                                    <span class="font-medium">Gender:</span> Male
+                                </div>
+                                <div>
+                                    <span class="font-medium">Chief Complaint:</span> Chest pain
+                                </div>
+                                <div>
+                                    <span class="font-medium">History:</span> Hypertension
+                                </div>
+                                <div>
+                                    <span class="font-medium">Last BP:</span> 160/95 mmHg
+                                </div>
+                                <div>
+                                    <span class="font-medium">Medications:</span> Lisinopril 10mg
+                                </div>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-4">Evidence-Based Care Options:</h3>
+                        <div class="space-y-4">
+                            <div class="border border-gray-200 rounded-lg p-4 hover:border-indigo-300 transition">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-semibold text-gray-800">Option 1: Immediate ECG & Troponin</h4>
+                                    <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">High Priority</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-2">
+                                    Perform immediate ECG and serial troponin measurements to rule out acute coronary syndrome.
+                                </p>
+                                <div class="text-xs text-gray-500">
+                                    <i class="fas fa-quote-left mr-1"></i>
+                                    American Heart Association Guidelines for ACS Management, 2023
+                                </div>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4 hover:border-indigo-300 transition">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-semibold text-gray-800">Option 2: Optimized Antihypertensive Therapy</h4>
+                                    <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">Medium Priority</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-2">
+                                    Consider adding a beta-blocker or calcium channel blocker to better control hypertension.
+                                </p>
+                                <div class="text-xs text-gray-500">
+                                    <i class="fas fa-quote-left mr-1"></i>
+                                    JNC 8 Hypertension Guidelines, NEJM 2014
+                                </div>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4 hover:border-indigo-300 transition">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-semibold text-gray-800">Option 3: Comprehensive Cardiac Workup</h4>
+                                    <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Follow-up</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-2">
+                                    Schedule stress testing and echocardiogram for comprehensive cardiac evaluation.
+                                </p>
+                                <div class="text-xs text-gray-500">
+                                    <i class="fas fa-quote-left mr-1"></i>
+                                    ACC/AHA Stable Ischemic Heart Disease Guidelines, 2022
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Trusted by Healthcare Professionals
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Hear from doctors who have transformed their practice with MediScan AI
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/seed/doctor1/60/60.jpg" alt="Dr. Sarah Chen" class="w-12 h-12 rounded-full">
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-800">Dr. Sarah Chen</h4>
+                            <p class="text-sm text-gray-600">Cardiologist, Boston Medical</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600">
+                        "MediScan AI has revolutionized how I approach complex cases. The ability to instantly access 
+                        relevant patient data and evidence-based options has improved my diagnostic accuracy by 40%."
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/seed/doctor2/60/60.jpg" alt="Dr. Michael Torres" class="w-12 h-12 rounded-full">
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-800">Dr. Michael Torres</h4>
+                            <p class="text-sm text-gray-600">Emergency Medicine, Mayo Clinic</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600">
+                        "In the ER, every second counts. MediScan AI helps me cut through the noise and focus on what 
+                        matters most. It's like having a world-class consultant available 24/7."
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/seed/doctor3/60/60.jpg" alt="Dr. Emily Watson" class="w-12 h-12 rounded-full">
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-800">Dr. Emily Watson</h4>
+                            <p class="text-sm text-gray-600">Primary Care, Cleveland Clinic</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600">
+                        "The evidence-based recommendations with citations have saved me countless hours of research. 
+                        I can provide better care while spending more time with my patients."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-bg text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                Ready to Transform Your Clinical Practice?
+            </h2>
+            <p class="text-xl mb-8 text-indigo-100 max-w-2xl mx-auto">
+                Join thousands of healthcare providers who are making smarter, faster decisions with MediScan AI
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <button onclick="openDemoModal()" class="bg-white text-indigo-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                    Schedule a Demo
+                </button>
+                <button onclick="openContactModal()" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition">
+                    Contact Sales
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-stethoscope text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">MediScan AI</span>
+                    </div>
+                    <p class="text-sm">
+                        Empowering healthcare professionals with AI-driven clinical decision support.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Product</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition">Integration</a></li>
+                        <li><a href="#" class="hover:text-white transition">Security</a></li>
+                        <li><a href="#" class="hover:text-white transition">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Documentation</a></li>
+                        <li><a href="#" class="hover:text-white transition">API Reference</a></li>
+                        <li><a href="#" class="hover:text-white transition">Research Papers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            info@mediscan-ai.com
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2"></i>
+                            +1 (555) 123-4567
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            123 Medical Ave, Boston, MA
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm mb-4 md:mb-0">
+                    © 2023 MediScan AI. All rights reserved. | HIPAA Compliant | FDA Registered
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-white transition">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-white transition">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-white transition">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content relative">
+            <span class="close-modal" onclick="closeModal('videoModal')">&times;</span>
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">MediScan AI in Action</h2>
+            <div class="aspect-w-16 aspect-h-9 bg-gray-200 rounded-lg flex items-center justify-center">
+                <div class="text-center">
+                    <i class="fas fa-play-circle text-6xl text-indigo-600 mb-4"></i>
+                    <p class="text-gray-600">Product Demo Video</p>
+                    <p class="text-sm text-gray-500 mt-2">See how MediScan AI transforms clinical decision-making</p>
+                </div>
+            </div>
+            <div class="mt-6">
+                <h3 class="font-semibold text-gray-800 mb-2">Key Features Demonstrated:</h3>
+                <ul class="space-y-1 text-gray-600">
+                    <li>• Real-time patient data analysis</li>
+                    <li>• Evidence-based recommendation generation</li>
+                    <li>• Seamless EHR integration</li>
+                    <li>• Clinical workflow optimization</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Request Modal -->
+    <div id="demoModal" class="modal">
+        <div class="modal-content relative">
+            <span class="close-modal" onclick="closeModal('demoModal')">&times;</span>
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Request a Demo</h2>
+            <p class="text-gray-600 mb-6">Schedule a personalized demonstration of MediScan AI tailored to your clinical needs.</p>
+            <form onsubmit="handleDemoSubmit(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <input type="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Organization</label>
+                    <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Specialty</label>
+                    <select required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        <option value="">Select your specialty</option>
+                        <option value="cardiology">Cardiology</option>
+                        <option value="emergency">Emergency Medicine</option>
+                        <option value="primary">Primary Care</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Demo Date</label>
+                    <input type="date" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">
+                    Request Demo
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Sales Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content relative">
+            <span class="close-modal" onclick="closeModal('contactModal')">&times;</span>
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Contact Sales</h2>
+            <p class="text-gray-600 mb-6">Our sales team is ready to help you implement MediScan AI in your practice.</p>
+            <form onsubmit="handleContactSubmit(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <input type="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                    <input type="tel" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Organization</label>
+                    <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                    <textarea rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Demo functionality
+        function runDemo() {
+            const resultsDiv = document.getElementById('demoResults');
+            resultsDiv.classList.remove('hidden');
+            
+            // Add typing effect
+            resultsDiv.style.opacity = '0';
+            setTimeout(() => {
+                resultsDiv.style.transition = 'opacity 0.5s ease-in';
+                resultsDiv.style.opacity = '1';
+            }, 100);
+            
+            // Scroll to results
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Scroll to demo section
+        function scrollToDemo() {
+            document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal functions
+        function openVideoModal() {
+            document.getElementById('videoModal').classList.add('active');
+        }
+
+        function openDemoModal() {
+            document.getElementById('demoModal').classList.add('active');
+        }
+
+        function openContactModal() {
+            document.getElementById('contactModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Form submission handlers
+        function handleDemoSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your demo request! Our team will contact you within 24 hours to schedule your personalized demonstration.');
+            closeModal('demoModal');
+            event.target.reset();
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for contacting our sales team! We will get back to you within one business day.');
+            closeModal('contactModal');
+            event.target.reset();
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-hover').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
